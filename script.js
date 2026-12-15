@@ -1,0 +1,7 @@
+const loader=document.getElementById('loader');window.addEventListener('load',()=>setTimeout(()=>loader?.classList.add('done'),450));
+const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu?.setAttribute('aria-expanded','false');if(menu)menu.textContent='☰'}));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.getElementById('year').textContent=new Date().getFullYear();
+const dateInput=document.querySelector('input[name="date"]');if(dateInput)dateInput.min=new Date().toISOString().slice(0,10);
+document.getElementById('bookingForm')?.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const message=['طلب حجز من موقع لمعها Car Care','الاسم: '+d.get('name'),'الهاتف: '+d.get('phone'),'السيارة: '+(d.get('car')||'غير محدد'),'الخدمة: '+d.get('service'),'التاريخ: '+(d.get('date')||'غير محدد'),'الوقت: '+(d.get('time')||'غير محدد')].join('\n');window.open('https://wa.me/201110030069?text='+encodeURIComponent(message),'_blank','noopener,noreferrer')});
+
